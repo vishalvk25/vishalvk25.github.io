@@ -4,49 +4,132 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vishal Kawade · AI developer and web platform engineer</title>
+<meta name="description" content="Vishal Kawade builds web platforms and AI workflows from Pune. See how a fast request travels, and check your own website.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F5257'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-weight='700' font-size='30' text-anchor='middle' fill='%23E0A526'%3EVK%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#FBF7F0;--card:#fff;--ink:#14161A;--mute:#5B6168;--line:#E4DDD1;--teal:#0F5257;--accent:#B0164F;--rule:#0F5257}
 @media(prefers-color-scheme:dark){:root{--bg:#0F1418;--card:#161D22;--ink:#FBF7F0;--mute:#A9B0B6;--line:#2A343B;--accent:#FF5C97;--rule:#3FB3A8}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif}
-header{background:#0F5257;color:#FBF7F0;padding:64px 16px}
-.w{max-width:860px;margin:auto}
-h1,h2,h3,.n{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0}
-h1{font-size:clamp(32px,7vw,52px)}
-.stats{display:flex;flex-wrap:wrap;gap:40px;margin-top:32px}
-.n{font-size:32px;color:#E0A526;display:block}
-main{padding:16px}
-h2{font-size:32px;margin:48px 0 16px;padding-bottom:8px;border-bottom:2px solid var(--rule)}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-h3{font-size:17px;margin-bottom:8px}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Mukta,system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--accent)}
+.w{max-width:1000px;margin:auto;padding:0 20px}
+h1,h2,h3,.n{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0}
+header{background:radial-gradient(1200px 500px at 80% -10%,#17707680,transparent),#0F5257;color:#FBF7F0;padding:20px 0 56px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav b{font:700 22px Fraunces,Georgia,serif;color:#E0A526}
+nav a{color:#FBF7F0;text-decoration:none;margin-left:20px}
+h1{font-size:clamp(38px,7.5vw,76px);margin:56px 0 16px;max-width:19ch}
+h1 em{font-style:normal;color:#E0A526}
+.lead{font-size:clamp(17px,2.4vw,21px);max-width:54ch;margin:0 0 28px}
+.btn{display:inline-block;padding:13px 24px;border-radius:14px;font:600 17px Mukta,system-ui,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer}
+.solid{background:#FBF7F0;color:#0F5257}
+.ghost{border-color:#FBF7F080;color:#FBF7F0;background:none;margin-left:8px}
+.lab{margin-top:48px;border:1px solid #ffffff2b;border-radius:20px;background:#0a3b3f;padding:20px}
+.lab-top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.sw{display:inline-flex;border:1px solid #ffffff40;border-radius:99px;padding:4px}
+.sw button{border:0;background:none;color:#FBF7F0;font:600 15px Mukta,system-ui;padding:6px 16px;border-radius:99px;cursor:pointer}
+.sw button[aria-pressed=true]{background:#E0A526;color:#14161A}
+svg{width:100%;height:auto;display:block}
+.node rect{fill:#0F5257;stroke:#3FB3A8;stroke-width:2;transition:opacity .4s,stroke .3s}
+.node text{fill:#FBF7F0;font:600 17px Mukta,system-ui;text-anchor:middle}
+.node.skip rect,.node.skip text{opacity:.25}
+.node.hit rect{stroke:#E0A526;stroke-width:4}
+#say{margin:8px 0 0;min-height:3.2em;color:#E6EFEE}
+h2{font-size:clamp(30px,4.5vw,42px);margin:80px 0 8px}
+.sub{color:var(--mute);margin:0 0 28px;max-width:60ch}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;grid-column:span 2;transition:transform .25s,border-color .25s}
+.c:hover{transform:translateY(-4px);border-color:var(--rule)}
+.c.big{grid-column:span 4;background:#0F5257;color:#FBF7F0;border-color:#0F5257}
+.c.big p{color:#E6EFEE}
+.c h3{font-size:21px;margin-bottom:8px}
 .c p{margin:0;color:var(--mute)}
-.b{display:inline-block;background:var(--accent);color:var(--bg);padding:12px 24px;border-radius:14px;text-decoration:none;font-weight:600}
-footer{padding:48px 16px;text-align:center}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{border:1px solid #E0A52680;color:#E0A526;border-radius:99px;padding:2px 12px;font-size:14px}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.steps button{flex:1 1 130px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:14px;font:600 16px Mukta,system-ui;cursor:pointer}
+.steps button small{display:block;font:700 26px Fraunces,Georgia,serif;color:var(--accent)}
+.steps button[aria-selected=true]{background:#0F5257;color:#FBF7F0;border-color:#0F5257}
+.steps button[aria-selected=true] small{color:#E0A526}
+#flow{border-left:0;margin:16px 0 0;font-size:19px;min-height:3.4em}
+.cta{margin:80px 0 0;background:#0F5257;color:#FBF7F0;border-radius:24px;padding:40px 28px;text-align:center}
+.cta h2{margin:0 0 12px}
+.cta form{display:flex;flex-wrap:wrap;gap:8px;max-width:520px;margin:20px auto 0}
+.cta input{flex:1 1 240px;padding:13px;border-radius:14px;border:0;font:inherit;background:#FBF7F0;color:#14161A}
+footer{text-align:center;padding:64px 20px 48px}
+.r{opacity:0;transform:translateY(24px);transition:.6s}
+.r.on{opacity:1;transform:none}
+:focus-visible{outline:3px solid #E0A526;outline-offset:2px}
+@media(max-width:760px){.node text{font-size:28px}.c,.c.big{grid-column:span 6}.ghost{margin:8px 0 0}nav a{margin:0 16px 0 0}}
+@media(prefers-reduced-motion:reduce){.r{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <header><div class="w">
-<h1>Vishal Kawade</h1>
-<p>AI developer and web platform engineer in Pune. I build web platforms and AI workflows that teams actually use.</p>
-<div class="stats"><div><span class="n">10 yrs</span>building for the web</div><div><span class="n">Claude</span>AI workflows in real client use</div></div>
+<nav><b>Vishal Kawade</b><div><a href="#work">Work</a><a href="#ai">AI workflow</a><a href="checker.html">Health check</a><a href="#contact">Contact</a></div></nav>
+<h1>Web platforms that are <em>fast</em>, and AI that does real work.</h1>
+<p class="lead">I am an AI developer and web platform engineer in Pune, with 10 years of building for the web.</p>
+<a class="btn solid" href="checker.html">Check your website</a> <a class="btn ghost" href="#contact">Seek guidance</a>
+<div class="lab">
+  <div class="lab-top"><div><h3>Why is one page instant and another slow?</h3></div>
+  <div class="sw" role="group" aria-label="Page cache"><button id="off" aria-pressed="true">Cache off</button><button id="on" aria-pressed="false">Cache on</button></div></div>
+  <svg viewBox="0 0 900 150" role="img" aria-label="A request travelling from the browser through the CDN, cache, PHP and database">
+    <path d="M70 75H830" stroke="#3FB3A8" stroke-width="2" stroke-dasharray="6 8" fill="none"/>
+    <g class="node" data-x="70"><rect x="12" y="45" width="116" height="60" rx="14"/><text x="70" y="81">Browser</text></g>
+    <g class="node" data-x="260"><rect x="202" y="45" width="116" height="60" rx="14"/><text x="260" y="81">CDN</text></g>
+    <g class="node" data-x="450"><rect x="392" y="45" width="116" height="60" rx="14"/><text x="450" y="81">Cache</text></g>
+    <g class="node" data-x="640"><rect x="582" y="45" width="116" height="60" rx="14"/><text x="640" y="81">PHP</text></g>
+    <g class="node" data-x="830"><rect x="772" y="45" width="116" height="60" rx="14"/><text x="830" y="81">Data</text></g>
+    <circle id="dot" cx="70" cy="30" r="10" fill="#E0A526"/>
+  </svg>
+  <p id="say" aria-live="polite"></p>
+</div>
 </div></header>
 <main class="w">
-<h2>Selected work</h2>
-<div class="g">
-<div class="c"><h3>AI content publishing</h3><p>A Claude skill drafts the post; a plugin builds it in the site's template; the team reviews and publishes.</p></div>
+<section id="work" class="r"><h2>What I work on</h2><p class="sub">Practical systems, built to be maintained by the people who use them.</p>
+<div class="bento">
+<div class="c big"><h3>AI content publishing</h3><p>An AI skill drafts the post, a plugin builds it in the website's own template, and the team reviews before anything is published.</p><div class="tags"><span>Claude</span><span>Agent skills</span><span>WordPress</span></div></div>
+<div class="c"><h3>Web performance</h3><p>Caching, server response time and page speed for WordPress sites.</p></div>
 <div class="c"><h3>Business systems</h3><p>Custom ERP and CRM solutions, partner dashboards and bank API integrations.</p></div>
 <div class="c"><h3>Logistics</h3><p>Shipment tracking and route planning systems.</p></div>
-</div>
-<h2>What I use</h2>
-<div class="g">
-<div class="c"><h3>AI</h3><p>Claude, skills and workflow integration</p></div>
-<div class="c"><h3>Web</h3><p>WordPress, PHP, React, Vue.js, JavaScript</p></div>
-<div class="c"><h3>Learning now</h3><p>AWS, Linux and DevOps</p></div>
-</div>
+<div class="c"><h3>Delivery</h3><p>Planning, timelines and clear communication from the first call to launch.</p></div>
+<div class="c"><h3>Tools I use</h3><p>PHP, React, Vue.js, JavaScript and Claude.</p></div>
+<div class="c"><h3>Learning now</h3><p>AWS, Linux and DevOps.</p></div>
+<div class="c"><h3>Open for developers</h3><p><a href="https://github.com/vishalvk25/awesome-ai-toolkit">My AI toolkit</a> is a quick reference for useful repositories.</p></div>
+</div></section>
+<section id="ai" class="r"><h2>How I put AI to work</h2><p class="sub">AI does the drafting. A person makes the decision. Select a step.</p>
+<div class="steps" role="tablist">
+<button role="tab"><small>1</small>Brief</button><button role="tab"><small>2</small>Context</button><button role="tab"><small>3</small>Draft</button><button role="tab"><small>4</small>Checks</button><button role="tab"><small>5</small>Review</button>
+</div><p id="flow" aria-live="polite"></p></section>
+<section id="contact" class="cta r"><h2>Is your website holding you back?</h2><p>Test any public page for speed, SEO and accessibility. It is free, with no sign-up.</p>
+<form action="checker.html" method="get"><input name="url" required placeholder="yourwebsite.com" aria-label="Website address"><button class="btn solid">Check now</button></form></section>
 </main>
-<footer><p>Stuck on WordPress, performance or an AI workflow? I am happy to share guidance.</p><p><a href="checker.html" style="color:var(--accent)">Free website health check</a></p><p><a href="https://github.com/vishalvk25/awesome-ai-toolkit" style="color:var(--accent)">Browse my AI toolkit</a></p><a class="b" href="https://www.linkedin.com/in/vishal-kawade-390a05116/">Message me on LinkedIn</a></footer>
+<footer><p>For guidance on WordPress, web performance or AI workflows, you are welcome to get in touch.</p>
+<p><a class="btn" style="background:var(--accent);color:var(--bg)" href="https://wa.me/919503692037?text=Hello%20Vishal%2C%20I%20found%20your%20portfolio%20and%20would%20like%20your%20guidance." target="_blank" rel="noopener">Message me on WhatsApp</a></p>
+<p><a href="mailto:vishalkawde9418@gmail.com">Email me</a> · <a href="https://www.linkedin.com/in/vishal-kawade-390a05116/">LinkedIn</a> · <a href="https://github.com/vishalvk25">GitHub</a></p></footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)}, nodes=[].slice.call(document.querySelectorAll('.node')), dot=$('dot');
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches, cached=false, start=0;
+var TEXT={off:'Cache off: every visit goes all the way to PHP and the database, so the page is built again each time. (Illustration)',on:'Cache on: the saved page is returned early, so PHP and the database can rest. (Illustration)'};
+function set(v){cached=v;start=0;$('on').setAttribute('aria-pressed',v);$('off').setAttribute('aria-pressed',!v);$('say').textContent=v?TEXT.on:TEXT.off;
+  nodes.forEach(function(n,i){n.classList.toggle('skip',v&&i>2)})}
+$('on').onclick=function(){set(true)};$('off').onclick=function(){set(false)};
+function tick(t){if(!start)start=t;
+  var far=cached?450:830, leg=cached?700:2200, p=((t-start)%(leg*2))/leg, x=70+(far-70)*(p<1?p:2-p);
+  dot.setAttribute('cx',x);
+  nodes.forEach(function(n){n.classList.toggle('hit',Math.abs(x-n.dataset.x)<55)});
+  requestAnimationFrame(tick)}
+set(false); if(!calm) requestAnimationFrame(tick);
+var FLOW=['Agree on the goal, the reader and what a good result looks like.','Give the AI the real material: brand rules, existing pages and data.','The AI prepares a first version inside the system the team already uses.','Automated checks look for broken links, missing alt text and layout problems.','A person reads, edits and approves. Nothing is published on its own.'];
+var tabs=[].slice.call(document.querySelectorAll('[role=tab]'));
+function pick(i){tabs.forEach(function(b,j){b.setAttribute('aria-selected',i===j)});$('flow').textContent=FLOW[i]}
+tabs.forEach(function(b,i){b.onclick=function(){pick(i)}});pick(0);
+var io='IntersectionObserver' in window&&new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.1});
+[].forEach.call(document.querySelectorAll('.r'),function(s){io?io.observe(s):s.classList.add('on')});
+})();
+</script>
 </body>
 </html>
