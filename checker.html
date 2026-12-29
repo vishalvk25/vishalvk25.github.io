@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free website health check · Vishal Kawade</title>
+<meta name="description" content="Check any public web page for speed, SEO, accessibility and best practices, with the top fixes in plain English.">
+<style>
+:root{--bg:#FBF7F0;--card:#fff;--ink:#14161A;--mute:#5B6168;--line:#E4DDD1;--accent:#B0164F}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1418;--card:#161D22;--ink:#FBF7F0;--mute:#A9B0B6;--line:#2A343B;--accent:#FF5C97}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+header{background:#0F5257;color:#FBF7F0;padding:48px 16px}
+.w{max-width:760px;margin:auto}
+h1,h2{font-family:Georgia,serif;line-height:1.15;margin:0 0 12px}
+header a{color:#E0A526}
+main{padding:24px 16px}
+form{display:flex;flex-wrap:wrap;gap:8px}
+input{flex:1 1 240px;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+button,.b{padding:12px 24px;font:inherit;font-weight:600;border:0;border-radius:12px;background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none}
+button:disabled{opacity:.6}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.n{font:700 40px Georgia,serif;display:block}
+.mute,small{color:var(--mute)}
+li{margin-bottom:8px}
+</style>
+</head>
+<body>
+<header><div class="w"><h1>Free website health check</h1><p>Speed, SEO, accessibility and best practices for any public page, using Google PageSpeed Insights.</p><a href="./">Vishal Kawade</a></div></header>
+<main class="w">
+<form id="f"><input id="u" required aria-label="Website address" placeholder="example.com" autocomplete="url"><button id="go">Check my site</button></form>
+<small>The address you enter is sent to Google to run the test. This page stores nothing.</small>
+<p id="s" role="status" class="mute"></p>
+<div id="r" hidden>
+  <div class="g" id="scores"></div>
+  <h2>Fix these first</h2><ul id="fixes"></ul>
+  <div class="c"><p>Want help reading this report? Send me a message with your address and scores.</p><a class="b" href="https://www.linkedin.com/in/vishal-kawade-390a05116/" rel="noopener" target="_blank">Ask me on LinkedIn</a></div>
+</div>
+</main>
+<script>
+var KEY = ''; // optional PageSpeed API key, restricted to this site
+var CATS = [['performance','Speed'],['seo','SEO'],['accessibility','Accessibility'],['best-practices','Best practices']];
+var $ = function(id){return document.getElementById(id)};
+function el(tag, text, cls){var e=document.createElement(tag); if(text) e.textContent=text; if(cls) e.className=cls; return e}
+$('f').addEventListener('submit', async function(ev){
+  ev.preventDefault();
+  var url = $('u').value.trim();
+  if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+  var q = new URLSearchParams({url:url, strategy:'mobile'});
+  CATS.forEach(function(c){q.append('category', c[0])});
+  if(KEY) q.set('key', KEY);
+  $('r').hidden = true; $('go').disabled = true;
+  $('s').textContent = 'Testing. This can take up to a minute.';
+  try{
+    var res = await fetch('https://www.googleapis.com/pagespeedonline/v5/runPagespeed?' + q);
+    if(res.status === 429) throw new Error('The free daily test limit is used up. Please try again tomorrow.');
+    var data = await res.json();
+    if(!res.ok) throw new Error('Google could not test that address. Check that it is public and spelled correctly.');
+    var lh = data.lighthouseResult;
+    $('scores').replaceChildren(); $('fixes').replaceChildren();
+    var ids = [];
+    CATS.forEach(function(c){
+      var cat = lh.categories[c[0]]; if(!cat) return;
+      var score = cat.score == null ? null : Math.round(cat.score*100);
+      var box = el('div', '', 'c');
+      box.append(el('span', score == null ? 'n/a' : String(score), 'n'), el('span', c[1] + (score == null ? '' : score >= 90 ? ' · good' : score >= 50 ? ' · needs work' : ' · poor')));
+      $('scores').append(box);
+      cat.auditRefs.forEach(function(a){ids.push(a.id)});
+    });
+    Array.from(new Set(ids)).map(function(id){return lh.audits[id]})
+      .filter(function(a){return a && a.score !== null && a.score < 0.9 && a.scoreDisplayMode !== 'informative'})
+      .sort(function(a,b){return a.score-b.score}).slice(0,6)
+      .forEach(function(a){$('fixes').append(el('li', a.title))});
+    if(!$('fixes').children.length) $('fixes').append(el('li','Nothing major found.'));
+    $('s').textContent = 'Mobile results for ' + url; $('r').hidden = false;
+  }catch(e){
+    $('s').textContent = e instanceof TypeError ? 'The test could not be reached. Check your connection and try again.' : e.message;
+  }
+  $('go').disabled = false;
+});
+</script>
+</body>
+</html>
