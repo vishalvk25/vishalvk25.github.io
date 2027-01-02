@@ -131,6 +131,7 @@ html:not(.live) #stageHero{display:none}
 .case blockquote{margin:24px 0 0;font-size:20px;line-height:1.4;font-weight:500;letter-spacing:-.01em}
 .case cite{display:block;font-style:normal;font-weight:400;font-size:15px;letter-spacing:0;color:var(--mute);margin-top:6px}
 .tags{margin-top:24px;font-size:15px;color:var(--mute)}
+.more{margin-top:22px;font-weight:550}.more+.tags{margin-top:12px}
 .say{font-size:15px;color:var(--mute);margin-top:10px;min-height:1.5em}
 html:not(.live) .view{display:none}html:not(.live) .case{grid-template-columns:minmax(0,46em)}
 @media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.view{height:min(78vw,440px)}}
@@ -149,6 +150,7 @@ html:not(.live) .view{display:none}html:not(.live) .case{grid-template-columns:m
         <dt>Cause</dt><dd>The cache lifespan was set wrong, so the server kept rebuilding pages it had already made.</dd>
         <dt>Fix</dt><dd>I corrected the lifespan, then wrote a small plugin that loads the right main image and fonts for each school.</dd>
         <dt>Result</dt><dd>The first byte arrives about four times sooner.</dd></dl>
+        <p class="more"><a href="wordpress-ttfb.html">Read how I found and fixed it</a></p>
         <p class="tags">WordPress multisite, PHP, WP Rocket, Lighthouse</p>
       </div>
     </article>
@@ -161,6 +163,7 @@ html:not(.live) .view{display:none}html:not(.live) .case{grid-template-columns:m
         <dt>Built</dt><dd>A Claude skill drafts the post in the client’s voice, with FAQs and metadata. A plugin builds it in their own template. Their team reviews and publishes.</dd>
         <dt>Result</dt><dd>It took about a month from brief to live test. The client then built a new post without us.</dd></dl>
         <blockquote>“This workflow was a game changer for blog post creation.”<cite>Client feedback, shared by GO MO Group on LinkedIn</cite></blockquote>
+        <p class="more"><a href="ai-wordpress-publishing.html">Read how the workflow is built</a></p>
         <p class="say" id="sayB" aria-live="polite">Pages wait at the gate until someone approves them.</p>
       </div>
     </article>
