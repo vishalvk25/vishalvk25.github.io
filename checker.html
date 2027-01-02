@@ -12,38 +12,50 @@
 <meta property="og:description" content="Check any public web page for speed, SEO, accessibility and best practices, with the top fixes in plain English.">
 <meta property="og:url" content="https://vishalvk25.github.io/checker.html">
 <meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#DCE1E5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315181B'/%3E%3Cpath d='M12 19l9 26 9-26M37 19v26M52 19L38 33l14 12' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
 <style>
-:root{--bg:#FBF7F0;--card:#fff;--ink:#14161A;--mute:#5B6168;--line:#E4DDD1;--accent:#B0164F}
-@media(prefers-color-scheme:dark){:root{--bg:#0F1418;--card:#161D22;--ink:#FBF7F0;--mute:#A9B0B6;--line:#2A343B;--accent:#FF5C97}}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
-header{background:#0F5257;color:#FBF7F0;padding:48px 16px}
-.w{max-width:760px;margin:auto}
-h1,h2{font-family:Georgia,serif;line-height:1.15;margin:0 0 12px}
-header a{color:#E0A526}
-main{padding:24px 16px}
-form{display:flex;flex-wrap:wrap;gap:8px}
-input{flex:1 1 240px;padding:12px;font:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
-button,.b{padding:12px 24px;font:inherit;font-weight:600;border:0;border-radius:12px;background:var(--accent);color:var(--bg);cursor:pointer;text-decoration:none}
-button:disabled{opacity:.6}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:24px 0}
-.c{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.n{font:700 34px Georgia,serif;display:grid;place-items:center;width:104px;height:104px;border-radius:50%;margin:0 auto 8px;background:radial-gradient(closest-side,var(--card) 80%,transparent 81% 100%),conic-gradient(var(--col,var(--line)) calc(var(--p,0)*1%),var(--line) 0)}
-#scores .c{text-align:center}
-.mute,small{color:var(--mute)}
-li{margin-bottom:8px}
+:root{--steel:#DCE1E5;--white:#fff;--ink:#15181B;--mute:#4D5760;--line:#DDE2E6;--accent:#B93600;--good:#15181B}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--white);color:var(--ink);font:400 17px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--steel);padding:20px clamp(20px,5vw,72px) 56px}
+nav{display:flex;justify-content:space-between;gap:20px;max-width:1176px;margin:0 auto clamp(48px,9vh,96px)}
+nav a{color:inherit;text-decoration:none;padding:11px 0}nav a:first-child{font-weight:600;font-size:19px;letter-spacing:-.02em}nav a:hover{text-decoration:underline}
+.w{max-width:860px;margin-inline:auto}
+main{padding:44px clamp(20px,5vw,72px) 90px}
+h1{font-size:clamp(36px,5vw,64px);line-height:1.02;font-weight:600;letter-spacing:-.045em;margin:0;text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);line-height:1.1;font-weight:600;letter-spacing:-.03em;margin:52px 0 16px}
+header p{font-size:clamp(17px,1.5vw,20px);color:#353C42;margin:18px 0 28px;max-width:34em}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+input{flex:1 1 260px;height:56px;padding:0 18px;border:1.5px solid #8C979F;border-radius:10px;background:var(--white);color:var(--ink);font:inherit;font-size:18px}
+input::placeholder{color:#667079}
+button,.b{display:inline-flex;align-items:center;min-height:56px;padding:0 26px;border:0;border-radius:10px;background:var(--ink);color:var(--white);font:inherit;font-weight:550;cursor:pointer;text-decoration:none}
+button:hover,.b:hover{background:#30363B}button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #F25000;outline-offset:3px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);margin-top:28px}
+.g .c{padding:20px 14px 6px 0}.g .c+.c{padding-left:20px;border-left:1px solid var(--line)}
+.g .c span{display:block;color:var(--mute);font-size:16px}
+.g .c .n{font-size:clamp(44px,6vw,72px);line-height:1;font-weight:600;letter-spacing:-.05em;color:var(--col);font-variant-numeric:tabular-nums}
+.g .n::after{content:"";display:block;height:6px;margin:14px 0 12px;border-radius:3px;background:linear-gradient(90deg,var(--col) calc(var(--p)*1%),var(--line) 0)}
+ul{list-style:none;margin:0;padding:0}li{padding:14px 0;border-top:1px solid var(--line)}
+.help{margin-top:52px;background:var(--steel);border-radius:14px;padding:26px}.help p{margin:0 0 16px;font-size:20px;letter-spacing:-.01em}.help p+*{margin-right:20px}.help a:not(.b){color:inherit}
+.mute,small{color:var(--mute)}small{font-size:15px}#s{font-size:18px;min-height:1.6em;margin:0}
+@media(max-width:620px){.g{grid-template-columns:repeat(2,minmax(0,1fr))}.g .c:nth-child(3){padding-left:0;border-left:0}}
 </style>
 </head>
 <body>
-<header><div class="w"><h1>Free website health check</h1><p>Speed, SEO, accessibility and best practices for any public page, using Google PageSpeed Insights.</p><a href="./">Vishal Kawade</a></div></header>
+<header><nav aria-label="Main"><a href="./">Vishal Kawade</a><a href="./#work">See my work</a></nav>
+<div class="w"><h1>How does your website score?</h1><p>Speed, SEO, accessibility and best practices for any public page, tested on mobile with Google PageSpeed Insights.</p>
+<form id="f"><input id="u" required aria-label="Website address" placeholder="yourwebsite.com" autocomplete="url" inputmode="url"><button id="go">Check now</button></form>
+<small>The address you enter is sent to Google to run the test. This page stores nothing.</small></div></header>
 <main class="w">
-<form id="f"><input id="u" required aria-label="Website address" placeholder="example.com" autocomplete="url"><button id="go">Check my site</button></form>
-<small>The address you enter is sent to Google to run the test. This page stores nothing.</small>
 <p id="s" role="status" class="mute"></p>
 <div id="r" hidden>
   <div class="g" id="scores"></div>
   <h2>Fix these first</h2><ul id="fixes"></ul>
-  <div class="c"><p>Would you like help interpreting this report? Send me your results.</p><a class="b" id="wa" href="https://wa.me/919503692037" rel="noopener" target="_blank">Send results on WhatsApp</a> <p><a href="mailto:vishalkawde9418@gmail.com" style="color:var(--accent)">Or send an email</a></p></div>
+  <div class="help"><p>Want help making sense of this? Send me your results.</p><a class="b" id="wa" href="https://wa.me/919503692037" rel="noopener" target="_blank">Send results on WhatsApp</a><a href="mailto:vishalkawde9418@gmail.com">Or send an email</a></div>
 </div>
 </main>
 <script>
@@ -72,7 +84,7 @@ $('f').addEventListener('submit', async function(ev){
       var cat = lh.categories[c[0]]; if(!cat) return;
       var score = cat.score == null ? null : Math.round(cat.score*100);
       var box = el('div', '', 'c');
-      var tone = score >= 90 ? '#3FB3A8' : score >= 50 ? '#E0A526' : '#B0164F';
+      var tone = score >= 90 ? '#15181B' : score >= 50 ? '#6B7680' : '#D63F00';
       box.append(el('span', score == null ? 'n/a' : String(score), 'n'), el('span', c[1] + (score == null ? '' : score >= 90 ? ' · good' : score >= 50 ? ' · needs work' : ' · poor')));
       box.firstChild.style.setProperty('--p', score || 0); box.firstChild.style.setProperty('--col', tone);
       $('scores').append(box);
