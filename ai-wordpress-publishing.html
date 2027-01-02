@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How to let AI write WordPress posts without letting it publish them · Vishal Kawade</title>
+<meta name="description" content="A working setup for AI blog content: a Claude skill drafts, a plugin builds the post in the site’s own template, and a person reviews and publishes.">
+<link rel="canonical" href="https://vishalvk25.github.io/ai-wordpress-publishing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Vishal Kawade">
+<meta property="og:title" content="How to let AI write WordPress posts without letting it publish them">
+<meta property="og:description" content="A working setup for AI blog content: a Claude skill drafts, a plugin builds the post in the site’s own template, and a person reviews and publishes.">
+<meta property="og:url" content="https://vishalvk25.github.io/ai-wordpress-publishing.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#DCE1E5">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "How to let AI write WordPress posts without letting it publish them",
+ "description": "A working setup for AI blog content: a Claude skill drafts, a plugin builds the post in the site’s own template, and a person reviews and publishes.",
+ "url": "https://vishalvk25.github.io/ai-wordpress-publishing.html",
+ "datePublished": "2027-01-02",
+ "dateModified": "2027-01-02",
+ "inLanguage": "en",
+ "about": [
+  "WordPress",
+  "Claude",
+  "Agent skills",
+  "Content workflow",
+  "AI publishing"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Vishal Kawade",
+  "url": "https://vishalvk25.github.io/",
+  "jobTitle": "AI developer and web platform engineer",
+  "sameAs": [
+   "https://www.linkedin.com/in/vishal-kawade-390a05116/",
+   "https://github.com/vishalvk25"
+  ]
+ }
+}
+</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2315181B'/%3E%3Cpath d='M12 19l9 26 9-26M37 19v26M52 19L38 33l14 12' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono&display=swap">
+<style>
+:root{--steel:#DCE1E5;--white:#fff;--ink:#15181B;--mute:#4D5760;--line:#DDE2E6;--signal:#F25000}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--white);color:var(--ink);font:400 18px/1.62 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+header{background:var(--steel);padding:20px clamp(20px,5vw,72px) clamp(44px,7vh,76px)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:20px;max-width:1176px;margin:0 auto clamp(44px,8vh,88px)}
+nav a{color:inherit;text-decoration:none;padding:6px 0}nav a:hover{text-decoration:underline}
+nav a:first-child{display:flex;align-items:center;gap:12px;font-weight:600;font-size:19px;letter-spacing:-.02em}nav img{border-radius:50%;display:block}
+.w{max-width:760px;margin-inline:auto}
+h1{font-size:clamp(34px,4.8vw,58px);line-height:1.04;font-weight:600;letter-spacing:-.042em;margin:0;text-wrap:balance}
+header p{font-size:clamp(18px,1.6vw,21px);line-height:1.5;color:#353C42;margin:20px 0 0;max-width:36em}
+header .by{font-size:16px;color:var(--mute);margin-top:16px}
+main{padding:clamp(40px,6vh,64px) clamp(20px,5vw,72px) 90px}
+h2{font-size:clamp(25px,2.7vw,33px);line-height:1.14;font-weight:600;letter-spacing:-.03em;margin:52px 0 12px;text-wrap:balance}
+main p,main ul,main ol{margin:0 0 18px;text-wrap:pretty}main li{margin-bottom:8px}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
+pre{overflow-x:auto;background:var(--ink);color:#fff;border-radius:10px;padding:18px 20px;font:400 15px/1.55 "Geist Mono",ui-monospace,monospace}
+.bars{margin:30px 0 34px;display:grid;gap:12px}.bars div{display:grid;grid-template-columns:4.2em 1fr;gap:14px;align-items:center}.bars i{display:flex;align-items:center;height:46px;border-radius:8px;background:var(--ink);color:#fff;font-style:normal;font-weight:550;padding:0 14px;white-space:nowrap}.bars .b i{background:var(--signal);color:#15181B;width:24.8%;min-width:6.2em}
+.end{margin-top:56px;background:var(--steel);border-radius:14px;padding:26px 28px}.end p{margin:0 0 16px;font-size:20px;letter-spacing:-.01em}
+.btn{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border-radius:10px;background:var(--ink);color:#fff;font-weight:550;text-decoration:none;margin-right:18px}.btn:hover{background:#30363B}
+</style>
+</head>
+<body>
+<header><nav aria-label="Main"><a href="./"><img src="data:image/jpeg;base64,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" width="44" height="44" alt="">Vishal Kawade</a><a href="./#work">See my work</a></nav>
+<div class="w"><h1>How to let AI write WordPress posts without letting it publish them</h1><p>Writing a post is one job. Getting it onto the website is another. This is how I joined them and kept a person in charge.</p><p class="by">Vishal Kawade, web platform engineer in Pune. 2 January 2027.</p></div></header>
+<main><article class="w">
+<p>A client wanted to publish blog posts with help from AI. Writing wasn’t the slow part. Someone still had to copy the text into WordPress, rebuild the layout, add the FAQs and fill in the metadata. I built a workflow in two steps, and it took about a month to get from the brief to a live test.</p>
+<h2>Step 1: a skill writes the post</h2>
+<p>A Claude skill is a set of instructions that Claude follows every time. This one knows the client’s tone of voice and what a finished post needs. It saves everything in one file: the text, the key takeaways, the FAQs and the metadata.</p>
+<p>One file matters more than it sounds. Nothing is lost between the chat and the website, and the next step always knows where to find each part.</p>
+<h2>Step 2: a plugin builds the post</h2>
+<p>A small plugin on the client’s website reads that file and builds the post with the blog template they already use. The AI never decides the layout, so every post looks like the rest of the site.</p>
+<h2>Step 3: a person decides</h2>
+<p>The client’s team reads the post, makes changes and presses Publish. The AI has no way around that step. Without us, the client has since used the workflow to build a new post themselves.</p>
+<h2>What I would tell anyone building this</h2>
+<ul><li><strong>Keep the steps people already know.</strong> Brief, draft, review, publish. The AI fits into them instead of replacing them.</li><li><strong>Separate words from layout.</strong> Let AI produce content and let the website’s own template handle design.</li><li><strong>Agree on one file format early.</strong> It is the contract between the AI and the website.</li><li><strong>Save as a draft, always.</strong> Publishing should need a person, every time.</li><li><strong>Include the boring parts.</strong> FAQs and metadata are where people lose time, so they are where the workflow helps most.</li></ul>
+<h2>When it isn’t worth it</h2>
+<p>If you publish a few posts a year, copy and paste is fine. This pays off when a team publishes often, in the same format, and keeps repeating the same setup work.</p>
+<div class="end"><p>Thinking about something similar for your team?</p><a class="btn" href="https://wa.me/919503692037?text=Hello%20Vishal%2C%20I%20read%20your%20article%20and%20would%20like%20your%20guidance." target="_blank" rel="noopener">Ask me on WhatsApp</a><a href="./#work">See my other work</a></div>
+</article></main>
+</body>
+</html>
